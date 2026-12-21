@@ -1,0 +1,28 @@
+name: Laravel Workflow
+on:
+  push: 
+   branches: [ "master" ]
+  
+jobs:
+
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: checkout code
+      uses: actions/checkout@v4 
+   
+    - name: check step1
+      run : echo "code check ho gya"
+ 
+  build:  
+     runs-on: ubuntu-latest
+
+     steps:
+     - name: check step2 build
+       run : echo "code check ho gya1"
+  
+
+
+   
+
