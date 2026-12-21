@@ -22,7 +22,7 @@ class EmployeeController extends Controller
     public function index(Request $request): View
     {
         $query = Employee::with(['department', 'designation']);
-
+//hhh
         if ($search = trim((string) $request->query('search', ''))) {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
