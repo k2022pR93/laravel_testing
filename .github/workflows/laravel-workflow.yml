@@ -17,6 +17,15 @@ jobs:
         php-version: '8.2'
         extensions: mbstring, xml, ctype, iconv, pdo_sqlite, gd
 
+    - name: Check extensions
+      run: php -m
+
+    - name: Check platform reqs
+      run: composer check-platform-reqs
+
+    - name: Check init  
+      run: php -init
+
     - name: Check PHP version
       run: php -v
 
