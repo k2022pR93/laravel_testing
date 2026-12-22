@@ -20,8 +20,8 @@ jobs:
     - name: Check PHP version
       run : php -v
 
-    - name: Install varavel Libraries and dependencies
-      run : Composer install 
+    - name: Install Laravel Libraries and dependencies
+      run : composer install 
 
     - name: Laravel testing
       run : php artisan test  
