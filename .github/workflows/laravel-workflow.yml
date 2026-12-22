@@ -7,6 +7,21 @@ jobs:
   setup-laravel-project:
     runs-on: ubuntu-latest
 
+    services:
+         postgres:
+           image: postgres:16
+           env:
+            POSTGRES_DB: ${{ secrets.DB_DATABASE }}
+            POSTGRES_USER:  ${{ secrets.DB_USERNAME }}
+            POSTGRES_PASSWORD:  ${{ secrets.DB_PASSWORD }}
+           ports: 
+              - 5432:5432
+           options: >-
+                --health-cmd pg_isready
+                --health-interval 10s
+                --health-timeout 5s
+                --health-retries 5 
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -15,7 +30,7 @@ jobs:
       uses: shivammathur/setup-php@v2
       with:
         php-version: '8.2'
-        extensions: mbstring, xml, ctype, iconv, pdo_sqlite, gd
+        extensions: mbstring, xml, ctype, iconv, pdo_sqlite, gd, pdo_pgsql
 
     - name: Check extensions
       run: php -m
@@ -37,11 +52,19 @@ jobs:
         cp .env.example .env
         php artisan key:generate
 
+        sed -i "s/DB_CONNECTION=.*/DB_CONNECTION=${{ secrets.DB_CONNECTION }}/" .env
+        sed -i "s/DB_HOST=.*/DB_HOST=${{ secrets.DB_HOST }}/" .env
+        sed -i "s/DB_PORT=.*/DB_PORT=${{ secrets.DB_PORT }}/" .env
+        sed -i "s/DB_DATABASE=.*/DB_DATABASE=${{ secrets.DB_DATABASE }}/" .env
+        sed -i "s/DB_USERNAME=.*/DB_USERNAME=${{ secrets.DB_USERNAME }}/" .env
+        sed -i "s/DB_PASSWORD=.*/DB_PASSWORD=${{ secrets.DB_PASSWORD }}/" .env
+
+    - name: Run migrations
+      run: php artisan migrate --force
+
     - name: Laravel testing
       run: php artisan test
- 
 
-  
 
 
    
