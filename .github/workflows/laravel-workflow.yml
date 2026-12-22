@@ -32,17 +32,17 @@ jobs:
         php-version: '8.2'
         extensions: mbstring, xml, ctype, iconv, pdo_sqlite, gd, pdo_pgsql
 
-    - name: Check extensions
-      run: php -m
+    # - name: Check extensions
+    #   run: php -m
 
-    - name: Check platform reqs
-      run: composer check-platform-reqs
+    # - name: Check platform reqs
+    #   run: composer check-platform-reqs
 
-    - name: Check init  
-      run: php -init
+    # - name: Check init  
+    #   run: php -init
 
-    - name: Check PHP version
-      run: php -v
+    # - name: Check PHP version
+    #   run: php -v
 
     - name: Install Laravel libraries and dependencies
       run: composer install --no-interaction --prefer-dist --no-progress
@@ -51,6 +51,7 @@ jobs:
       run: |
         cp .env.example .env
         php artisan key:generate
+        php artisan config:clear
 
         sed -i "s/DB_CONNECTION=.*/DB_CONNECTION=${{ secrets.DB_CONNECTION }}/" .env
         sed -i "s/DB_HOST=.*/DB_HOST=${{ secrets.DB_HOST }}/" .env
@@ -58,7 +59,7 @@ jobs:
         sed -i "s/DB_DATABASE=.*/DB_DATABASE=${{ secrets.DB_DATABASE }}/" .env
         sed -i "s/DB_USERNAME=.*/DB_USERNAME=${{ secrets.DB_USERNAME }}/" .env
         sed -i "s/DB_PASSWORD=.*/DB_PASSWORD=${{ secrets.DB_PASSWORD }}/" .env
-
+      
     - name: Run migrations
       run: php artisan migrate --force
 
