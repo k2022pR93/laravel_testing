@@ -1,30 +1,35 @@
 name: Laravel Workflow
 on:
-  push: 
-   branches: [ "master" ]
-  
-jobs:
+  push:
+    branches: [ "master" ]
 
+jobs:
   setup-laravel-project:
     runs-on: ubuntu-latest
 
     steps:
-    - name: checkout code
-      uses: actions/checkout@v4 
-   
+    - name: Checkout code
+      uses: actions/checkout@v4
+
     - name: PHP Setup
       uses: shivammathur/setup-php@v2
-      with: 
-       php-version: '8.2'
+      with:
+        php-version: '8.2'
+        extensions: mbstring, xml, ctype, iconv, pdo_sqlite, gd
 
     - name: Check PHP version
-      run : php -v
+      run: php -v
 
-    - name: Install Laravel Libraries and dependencies
-      run : composer install 
+    - name: Install Laravel libraries and dependencies
+      run: composer install --no-interaction --prefer-dist --no-progress
+
+    - name: Setup .env and app key
+      run: |
+        cp .env.example .env
+        php artisan key:generate
 
     - name: Laravel testing
-      run : php artisan test  
+      run: php artisan test
  
 
   
