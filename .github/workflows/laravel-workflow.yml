@@ -5,22 +5,28 @@ on:
   
 jobs:
 
-  test:
+  setup-laravel-project:
     runs-on: ubuntu-latest
 
     steps:
     - name: checkout code
       uses: actions/checkout@v4 
    
-    - name: check step1
-      run : echo "code check ho gya"
- 
-  build:  
-     runs-on: ubuntu-latest
+    - name: PHP Setup
+      uses: shivammathur/setup-php@v2
+      with: 
+       php-version:'8.2'
 
-     steps:
-     - name: check step2 build
-       run : echo "code check ho gya1"
+    - name: Check PHP version
+      run : php -v
+
+    - name: Install varavel Libraries and dependencies
+      run : Composer install 
+
+    - name: Laravel testing
+      run : php artisan test  
+ 
+
   
 
 
