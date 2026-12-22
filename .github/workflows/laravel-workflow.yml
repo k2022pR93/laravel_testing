@@ -50,14 +50,16 @@ jobs:
     - name: Setup .env and app key
       run: |
         cp .env.example .env
+        sed -i 's/^# *DB_/DB_/' .env
+        sed -i "s|^DB_CONNECTION=.*|DB_CONNECTION=\"${{ secrets.DB_CONNECTION }}\"|" .env
+        sed -i "s|^DB_HOST=.*|DB_HOST=\"${{ secrets.DB_HOST }}\"|" .env
+        sed -i "s|^DB_PORT=.*|DB_PORT=\"${{ secrets.DB_PORT }}\"|" .env
+        sed -i "s|^DB_DATABASE=.*|DB_DATABASE=\"${{ secrets.DB_DATABASE }}\"|" .env
+        sed -i "s|^DB_USERNAME=.*|DB_USERNAME=\"${{ secrets.DB_USERNAME }}\"|" .env
+        sed -i "s|^DB_PASSWORD=.*|DB_PASSWORD=\"${{ secrets.DB_PASSWORD }}\"|" .env
         php artisan key:generate
         php artisan config:clear
-        sed -i "s/DB_CONNECTION=.*/DB_CONNECTION=${{ secrets.DB_CONNECTION }}/" .env
-        sed -i "s/DB_HOST=.*/DB_HOST=${{ secrets.DB_HOST }}/" .env
-        sed -i "s/DB_PORT=.*/DB_PORT=${{ secrets.DB_PORT }}/" .env
-        sed -i "s/DB_DATABASE=.*/DB_DATABASE=${{ secrets.DB_DATABASE }}/" .env
-        sed -i "s/DB_USERNAME=.*/DB_USERNAME=${{ secrets.DB_USERNAME }}/" .env
-        sed -i "s/DB_PASSWORD=.*/DB_PASSWORD=${{ secrets.DB_PASSWORD }}/" .env
+
 
     - name: Run migrations
       run: php artisan migrate --force
