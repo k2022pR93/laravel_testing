@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-header">
         <div>
-            <h1 class="page-title">Dashboard</h1>
+            <h1 class="page-title">Dashboard pages</h1>
             <p class="page-subtitle">Simple overview of employees, departments, and background activity.</p>
         </div>
         <div class="btn-group">
