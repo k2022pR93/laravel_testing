@@ -92,7 +92,7 @@ jobs:
           --exclude='.env' \
           --exclude='storage/' \
           -e "ssh -i ~/.ssh/id_rsa" \
-          ./ ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:/var/www/laravel-app/
+          ./ ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:/var/www/html/laravel-app/
 
     - name: Install Dependencies and Restart Application
       run: |
