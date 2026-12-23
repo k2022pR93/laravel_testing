@@ -67,11 +67,11 @@ jobs:
     - name: Laravel testing
       run: php artisan test
 
-laravel-deployment:
-  name: Deploy Laravel to AWS EC2
-  runs-on: ubuntu-latest
+  laravel-deployment:
+    name: Deploy Laravel to AWS EC2
+    runs-on: ubuntu-latest
 
-  needs: setup-laravel-project
+    needs: setup-laravel-project
 
   steps: 
    - name: Checkout code
