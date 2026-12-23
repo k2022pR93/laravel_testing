@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Dashboard - Employee Management System')
+@section('title', 'Dashboard Page - Employee Management System')
 
 @section('content')
     <div class="page-header">
