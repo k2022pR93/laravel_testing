@@ -77,11 +77,9 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Setup SSH key i environment
+    - name: Setup SSH file
       env:
         EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
-      
-    - name: Setup SSH file
       run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/id_rsa
