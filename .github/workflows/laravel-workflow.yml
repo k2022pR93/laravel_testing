@@ -99,7 +99,7 @@ jobs:
           ssh -i ~/.ssh/id_rsa \
           ${{secrets.EC2_USERNAME}}@${{secrets.EC2_HOST}} << 'EOF'
 
-            cd /var/www/laravel-app
+            cd /var/www/html/laravel-app
 
             composer install --no-interaction --prefer-dist --no-progress --no-dev --optimize-autoloader          
             
