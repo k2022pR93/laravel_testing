@@ -77,7 +77,7 @@ jobs:
     - name: Checkout code 
       uses: actions/checkout@v4
 
-    - name: Setup SSH file
+    - name: Setup SSH file 
       env:
         EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
       run: |
