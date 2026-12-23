@@ -73,47 +73,47 @@ jobs:
 
     needs: setup-laravel-project
 
-  steps: 
-   - name: Checkout code
-     uses: actions/checkout@v4
+    steps: 
+    - name: Checkout code
+      uses: actions/checkout@v4
 
-   - name: Setup SSH key i environment
-     env:
-      EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
-    
-   - name: Setup SSH file
-     run: |
-        mkdir -p ~/.ssh
-        printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/id_rsa
-        chmod 600 ~/.ssh/id_rsa
-        ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
+    - name: Setup SSH key i environment
+      env:
+        EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+      
+    - name: Setup SSH file
+      run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
 
-   - name: Deploy Code to EC2
-     run: |
-        rsync -avz --delete \
-        --exclude='.env' \
-        --exclude='storage/' \
-        -e "ssh -i ~/.ssh/id_rsa" \
-        ./ ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:/var/www/laravel-app/
+    - name: Deploy Code to EC2
+      run: |
+          rsync -avz --delete \
+          --exclude='.env' \
+          --exclude='storage/' \
+          -e "ssh -i ~/.ssh/id_rsa" \
+          ./ ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }}:/var/www/laravel-app/
 
-   - name: Install Dependencies and Restart Application
-     run: |
-         ssh -i ~/.ssh/id_rsa \
-         ${{secrets.EC2_USERNAME}}@${{secrets.EC2_HOST}} << 'EOF'
+    - name: Install Dependencies and Restart Application
+      run: |
+          ssh -i ~/.ssh/id_rsa \
+          ${{secrets.EC2_USERNAME}}@${{secrets.EC2_HOST}} << 'EOF'
 
-           cd /var/www/laravel-app
+            cd /var/www/laravel-app
 
-           composer install --no-interaction --prefer-dist --no-progress --no-dev --optimize-autoloader          
+            composer install --no-interaction --prefer-dist --no-progress --no-dev --optimize-autoloader          
             
-           php artisan migrate --force
+            php artisan migrate --force
 
-           php artisan config:cache
-           php artisan route:cache
-           php artisan view:cache
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
 
-           sudo chown -R ec2-user:apache storage bootstrap/cache
-           sudo chmod -R 775 storage bootstrap/cache
+            sudo chown -R ec2-user:apache storage bootstrap/cache
+            sudo chmod -R 775 storage bootstrap/cache
 
-           sudo systemctl restart httpd
+            sudo systemctl restart httpd
 
-         EOF
+          EOF
